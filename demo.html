@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Vet Clinic - Demo Integration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+        }
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        h1 {
+            font-size: 48px;
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .cta-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background-color: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .cta-btn:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">City Vet Clinic</div>
+        <nav>
+            <a href="#">Services</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Compassionate Care for Your Best Friend</h1>
+        <p>We provide top-notch veterinary services for cats, dogs, and exotic pets. Book an appointment today or chat with our AI assistant!</p>
+        <a href="#" class="cta-btn">Book Now</a>
+    </div>
+
+    <!-- SDK Integration -->
+    <script src="./frontend/dist/assets/vet-chatbot.js"></script>
+    <script>
+        // Initialize the chatbot when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+             if (window.VetChatbot) {
+                 window.VetChatbot.init({
+                     // Optional configuration
+                     greeting: "How can we help your pet today?" 
+                 });
+             }
+        });
+    </script>
+
+</body>
+</html>
