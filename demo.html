@@ -80,18 +80,14 @@
     </div>
 
     <!-- SDK Integration -->
-    <script src="./frontend/dist/assets/vet-chatbot.js"></script>
-    <script>
-        // Initialize the chatbot when the page loads
-        document.addEventListener('DOMContentLoaded', () => {
-             if (window.VetChatbot) {
-                 window.VetChatbot.init({
-                     // Optional configuration
-                     greeting: "How can we help your pet today?" 
-                 });
-             }
-        });
-    </script>
+    <script src="https://vet-sdk-1.onrender.com/assets/vet-chatbot.js"></script>
+<!-- 2. Initialize it -->
+<script>
+  window.VetChatbot.init({
+    apiUrl: 'https://vet-sdk.onrender.com/api/chat',
+    greeting: 'Hi! I am your AI Veterinary Assistant. How can I help your pet today?'
+  });
+</script>
 
 </body>
 </html>
