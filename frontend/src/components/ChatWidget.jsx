@@ -4,7 +4,10 @@ import { FaCommentDots, FaTimes, FaPaperPlane, FaPaw } from 'react-icons/fa';
 import axios from 'axios';
 import { getSessionId } from '../utils';
 
-const ChatWidget = ({ apiUrl = 'http://localhost:5000/api/chat', greeting }) => {
+const ChatWidget = ({
+    apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/chat',
+    greeting
+}) => {
     const [isOpen, setIsOpen] = useState(false);
     const defaultGreeting = greeting || 'Hello! I am your AI Veterinary Assistant. How can I help you today?';
     const [messages, setMessages] = useState([

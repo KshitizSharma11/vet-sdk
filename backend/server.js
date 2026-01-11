@@ -8,7 +8,7 @@ const app = express();
 // Connect to Database
 connectDB();
 
-// Middleware
+// Middleware (Allow all origins for SDK embedding)
 app.use(cors());
 app.use(express.json());
 
